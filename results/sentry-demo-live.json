@@ -1,0 +1,37 @@
+[
+  {
+    "question_id": "q1-latest",
+    "question": "What was the latest earthquake in Indonesia? Give the magnitude, the time in WIB, the depth, where it was, and whether BMKG says there is a tsunami risk.",
+    "version": "v2",
+    "answer": "The latest earthquake in Indonesia was a magnitude 5.9 earthquake that occurred at 13:03 WIB on December 19, 2026. It was located 15 km deep in the sea 201 km west of Seram Bagian Timur. It was felt in Banda with magnitudes II-III. BMKG has stated that there is no tsunami risk associated with this earthquake.",
+    "steps": 2,
+    "tool_calls": [
+      {
+        "tool": "latest_quake",
+        "args": {}
+      }
+    ],
+    "tool_errors": 0,
+    "duplicate_calls_blocked": 0,
+    "parse_failures": 0,
+    "verifier_rounds": 0,
+    "verifier_problems": [],
+    "input_tokens": 1634,
+    "output_tokens": 102,
+    "model_seconds": 128.36,
+    "tool_seconds": 4.382,
+    "seconds": 132.75,
+    "stopped": "final",
+    "grade": null,
+    "transcript": [
+      {
+        "step": 1,
+        "model": "{\"tool\": \"latest_quake\"}"
+      },
+      {
+        "step": 2,
+        "model": "{\"final\": \"The latest earthquake in Indonesia was a magnitude 5.9 earthquake that occurred at 13:03 WIB on December 19, 2026. It was located 15 km deep in the sea 201 km west of Seram Bagian Timur. It was felt in Banda with magnitudes II-III. BMKG has stated that there is no tsunami risk associated with this earthquake.\"}"
+      }
+    ]
+  }
+]

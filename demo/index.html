@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GempaWatch — demo</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1a1a1a}
+  pre{background:#0d1117;color:#c9d1d9;padding:1rem;border-radius:8px;overflow-x:auto;font-size:.9rem}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace}
+  img{max-width:100%;border:1px solid #ddd;border-radius:8px}
+  .note{color:#555;font-size:.92rem}
+</style>
+</head>
+<body>
+<h1>GempaWatch — demo</h1>
+<p>GempaWatch answers questions about recent Indonesian earthquakes from
+BMKG's public feeds, using a local Qwen2.5 1.5B model in llama.cpp, traced
+with Sentry Agent Tracing. This page shows the recorded live demo run from
+19 December 2026. The code is at
+<a href="https://github.com/Silinglung2/gempawatch">github.com/Silinglung2/gempawatch</a>;
+run it yourself with <code>./demo.sh</code> (about two minutes on CPU).</p>
+
+<h2>The question</h2>
+<blockquote>What was the latest earthquake in Indonesia? Give the magnitude,
+the time in WIB, the depth, where it was, and whether BMKG says there is a
+tsunami risk.</blockquote>
+
+<h2>The command</h2>
+<pre><code>./demo.sh
+# which runs: python -u -m gempawatch.eval --live --question q1</code></pre>
+
+<h2>Recorded run (sped up)</h2>
+<p><img src="demo.gif" alt="Terminal recording of ./demo.sh: Sentry sending traces, then the answer — magnitude 5.9 near Seram, no tsunami risk — after one latest_quake tool call"></p>
+<p class="note">Terminal recording of the actual run on 19 December 2026,
+sped up. The model took 132.75 seconds; the output text is verbatim from
+<code>results/sentry-demo-live.log</code> in the repo.</p>
+
+<h2>Output, verbatim</h2>
+<pre><code>Sentry: sending traces
+
+=== q1-latest [v2] 132.75s, 1 tool calls, 1634+102 tokens
+The latest earthquake in Indonesia was a magnitude 5.9 earthquake that occurred at 13:03 WIB on December 19, 2026. It was located 15 km deep in the sea 201 km west of Seram Bagian Timur. It was felt in Banda with magnitudes II-III. BMKG has stated that there is no tsunami risk associated with this earthquake.
+
+wrote results/sentry-demo-live.json</code></pre>
+
+<h2>The Sentry trace it produced</h2>
+<p><img src="../screenshots/02-trace-v2-q1-with-tool-span.png"
+alt="Sentry trace waterfall: invoke_agent root with chat, execute_tool latest_quake, and chat spans, four spans in total"></p>
+<p class="note"><code>invoke_agent</code> → <code>chat</code> →
+<code>execute_tool latest_quake</code> → <code>chat</code>. The model looked
+before it answered. Contrast with v1, whose trace for the same question had
+two spans and no tool call at all — see the
+<a href="https://dev.to/aditz27/my-earthquake-agent-invented-a-tsunami-risk-without-calling-a-single-tool-sentry-traces-showed-me-4bce">DEV post</a>.</p>
+
+<p class="note">Built with AI assistance, as the Sentry Agent Tracing
+Challenge allows. Not an official alerting system — BMKG's own channels are
+where earthquake information should come from.</p>
+</body>
+</html>
